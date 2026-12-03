@@ -60,8 +60,7 @@ To quantify customer interest, the system employs a weighted scoring mechanism c
 The interest score for topic \(i\) is calculated as:
 
 \[
-Weight[i] = \alpha \times NormalizedFrequency[i]
-+ \beta \times RecencyScore[i]
+Weight[i] = \alpha \times NormalizedFrequency[i] + \beta \times RecencyScore[i]
 \]
 
 Where:
@@ -74,8 +73,7 @@ Where:
 The normalized frequency is calculated as:
 
 \[
-NormalizedFrequency[i] =
-\frac{freq[i]}{\max_j(freq[j])}
+NormalizedFrequency[i] = \frac{freq[i]}{\max_j(freq[j])}
 \]
 
 The recency score is calculated using exponential decay:
@@ -116,8 +114,7 @@ Retrieve the weighted interest scores calculated from customer interaction frequ
 Apply the Softmax function to convert interest scores into a probability distribution:
 
 \[
-P(i) = \frac{e^{Weight[i]}}
-{\sum_{j=1}^{N} e^{Weight[j]}}
+P(i) = \frac{e^{Weight[i]}}{\sum_{j=1}^{N} e^{Weight[j]}}
 \]
 
 Where:
