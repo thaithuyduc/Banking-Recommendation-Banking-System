@@ -57,35 +57,29 @@ The agent uses interaction frequency and recency to estimate how interested a cu
 
 To quantify customer interest, the system employs a weighted scoring mechanism combining normalized interaction frequency and recency.
 
-The interest score for topic \(i\) is calculated as:
+The interest score for topic $i$ is calculated as:
 
-\[
-Weight[i] = \alpha \times NormalizedFrequency[i] + \beta \times RecencyScore[i]
-\]
+$$Weight[i] = \alpha \times NormalizedFrequency[i] + \beta \times RecencyScore[i]$$
 
 Where:
 
-- **Weight[i]:** Interest score associated with topic or banking product \(i\).
-- **NormalizedFrequency[i]:** Normalized interaction frequency of the customer with topic \(i\).
-- **RecencyScore[i]:** Measures how recently the customer interacted with topic \(i\).
-- **\(\alpha\) and \(\beta\):** Hyperparameters controlling the importance of frequency and recency.
+- **Weight[i]:** Interest score associated with topic or banking product $i$.
+- **NormalizedFrequency[i]:** Normalized interaction frequency of the customer with topic $i$.
+- **RecencyScore[i]:** Measures how recently the customer interacted with topic $i$.
+- **$\alpha$ and $\beta$:** Hyperparameters controlling the importance of frequency and recency.
 
 The normalized frequency is calculated as:
 
-\[
-NormalizedFrequency[i] = \frac{freq[i]}{\max_j(freq[j])}
-\]
+$$NormalizedFrequency[i] = \frac{freq[i]}{\max_j(freq[j])}$$
 
 The recency score is calculated using exponential decay:
 
-\[
-RecencyScore[i] = e^{-\Delta t_i / \tau}
-\]
+$$RecencyScore[i] = e^{-\Delta t_i / \tau}$$
 
 Where:
 
-- \(\Delta t_i\): Elapsed time since the customer's most recent interaction with topic \(i\).
-- \(\tau\): Time-decay parameter controlling how quickly historical interests lose importance.
+- $\Delta t_i$: Elapsed time since the customer's most recent interaction with topic $i$.
+- $\tau$: Time-decay parameter controlling how quickly historical interests lose importance.
 
 This approach allows the system to distinguish between frequently discussed topics and recently emerging interests.
 
@@ -113,15 +107,13 @@ Retrieve the weighted interest scores calculated from customer interaction frequ
 
 Apply the Softmax function to convert interest scores into a probability distribution:
 
-\[
-P(i) = \frac{e^{Weight[i]}}{\sum_{j=1}^{N} e^{Weight[j]}}
-\]
+$$P(i) = \frac{e^{Weight[i]}}{\sum_{j=1}^{N} e^{Weight[j]}}$$
 
 Where:
 
-- \(P(i)\): Probability associated with topic \(i\).
-- \(Weight[i]\): Calculated customer interest score.
-- \(N\): Total number of tracked topics.
+- $P(i)$: Probability associated with topic $i$.
+- $Weight[i]$: Calculated customer interest score.
+- $N$: Total number of tracked topics.
 
 **Step 3: Top-3 Topic Selection**
 
